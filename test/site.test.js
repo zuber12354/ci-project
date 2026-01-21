@@ -8,21 +8,31 @@ let page;
 
 beforeAll(async () => {
     browser = await puppeteer.launch({
-  headless: "new",
-  args: [
-    "--no-sandbox",
-    "--disable-setuid-sandbox",
-    "--disable-dev-shm-usage",
-    "--disable-gpu",
-    "--single-process"
-  ]
-});
-
+        headless: false
+    });
     page = await browser.newPage();
 
     const filePath = "file://" + path.resolve(__dirname, "../index.html");
     await page.goto(filePath, { waitUntil: "load" });
 });
+
+// beforeAll(async () => {
+//     browser = await puppeteer.launch({
+//   headless: "new",
+//   args: [
+//     "--no-sandbox",
+//     "--disable-setuid-sandbox",
+//     "--disable-dev-shm-usage",
+//     "--disable-gpu",
+//     "--single-process"
+//   ]
+// });
+
+//     page = await browser.newPage();
+
+//     const filePath = "file://" + path.resolve(__dirname, "../index.html");
+//     await page.goto(filePath, { waitUntil: "load" });
+// });
 
 afterAll(async () => {
     if (browser) await browser.close();
